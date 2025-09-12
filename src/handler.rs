@@ -1,26 +1,15 @@
 use axum::{
+    Json,
     extract::{Path, Query, State},
     http::StatusCode,
     response::IntoResponse,
-    Json,
 };
 use uuid::Uuid;
 
 use crate::{
-    model::{QueryOptions, Todo, UpdateTodoSchema, DB},
+    model::{DB, QueryOptions, Todo, UpdateTodoSchema},
     response::{SingleTodoResponse, TodoData, TodoListResponse},
 };
-
-pub async fn health_checker_handler() -> impl IntoResponse {
-    const MESSAGE: &str = "Build Simple CRUD API in Rust using Axum";
-
-    let json_response = serde_json::json!({
-        "status": "success",
-        "message": MESSAGE
-    });
-
-    Json(json_response)
-}
 
 pub async fn todos_list_handler(
     opts: Option<Query<QueryOptions>>,
